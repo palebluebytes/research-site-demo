@@ -17,7 +17,7 @@ import {
   type Locale,
 } from '../lib/i18n.ts';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
-import { DEFAULT_THEME } from '../lib/themes.ts';
+import { THEMES } from '../lib/themes.ts';
 import '../styles/base.css';
 /*
  * The three designs, each scoped to its own `data-theme`, imported after
@@ -149,18 +149,32 @@ const localeLinks = LOCALES.map((alt) => ({
     <Tokens />
 
     {/*
-      Applies the stored design before the first paint.
-      
+      Applies the chosen design before the first paint.
+
       Inline and in the head, not in the switcher's own script at the end of
       the body: by then the page has already painted in the default design, and
       a reader who chose Feature last visit would watch Record flash past
       first. Reading localStorage synchronously here is the one case where
       blocking parse is the cheaper option.
+
+      `?theme=` beats the stored choice, so a link can open the demo on a named
+      design rather than on whichever one is default. It is written back to
+      storage on the way through, because this demo is eighty pages: a
+      parameter that applied only to the landing page would drop the reader
+      back into Record on their first click, which is the opposite of what
+      sending such a link is for.
+
+      An unknown value is ignored rather than applied. `data-theme` is what
+      every design is scoped by, so a typo would otherwise select none of them
+      and leave the page on the bare `:root` tokens - a design nobody chose.
     */}
-    <script is:inline define:vars={{ fallback: DEFAULT_THEME }}>
+    <script is:inline define:vars={{ ids: THEMES.map((theme) => theme.id) }}>
       try {
-        const stored = localStorage.getItem('demo-theme');
-        if (stored) document.documentElement.dataset.theme = stored;
+        const asked = new URLSearchParams(location.search).get('theme');
+        const valid = ids.includes(asked) ? asked : null;
+        const chosen = valid ?? localStorage.getItem('demo-theme');
+        if (chosen) document.documentElement.dataset.theme = chosen;
+        if (valid) localStorage.setItem('demo-theme', valid);
       } catch {
         // Private browsing or blocked site data: the default design, which is
         // what the bare `:root` token block and `:not([data-theme])` exist for.
