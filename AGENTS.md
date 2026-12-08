@@ -77,7 +77,7 @@ which is which and how the pieces fit together.
   and work offline. In this demo that file is a fixture and the sync workflow
   is disabled - see `README.md`.
 - **`src/lib/events.ts` still formats in `en-GB` regardless of locale.** It
-  serves the shelved events page and its tests pin that output. It is the one
+  serves the events page and its tests pin that output. It is the one
   piece of date handling the locale plumbing has not reached, and it is
   recorded here rather than left to be discovered.
 

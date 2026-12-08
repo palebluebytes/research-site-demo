@@ -33,8 +33,9 @@ const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },
 ];
 /*
- * Only what the site publishes. The shelved sections are not built, so there
- * is nothing here to drive; see SHELVED_PAGES and `shelved` in src/lib/nav.ts.
+ * Only what the site publishes. Nothing is shelved at the moment, so that is
+ * every section; anything SHELVED_PAGES or `shelved` in src/lib/nav.ts takes
+ * out of the build has to come out of this list too.
  *
  * Both locales, and that is not padding the list. French runs longer than
  * English - "Logiciels et données" against "Software & data", "Nous rejoindre"

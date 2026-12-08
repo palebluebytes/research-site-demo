@@ -139,7 +139,8 @@ is disabled, because there is no real record to sync.
 **Events and gallery are fixtures.** `src/data/fixtures/` holds data shaped
 exactly like `@palebluebytes/cms` returns, so wiring a real Google Calendar and
 Drive folder later is a one-line swap for `fetchEvents()` / `fetchPhotos()`.
-Both pages are shelved; see `src/lib/nav.ts`.
+Both pages are routed and in the menu, like every other section; the shelving
+mechanism in `src/lib/nav.ts` is still there with nothing in it.
 
 ## What is real and what is not
 
@@ -149,7 +150,7 @@ Both pages are shelved; see `src/lib/nav.ts`.
 | The translation machinery, and the French and Spanish copy | The ORCID record and every DOI |
 | The design, the tokens and the stylesheet | The portrait, which is a generated placeholder |
 | The CMS configuration and the editing flow | The institution, the email domain and the repository URLs |
-| The test suite and the browser checks | The news items, projects and team, which are shelved anyway |
+| The test suite and the browser checks | The news items, the projects and every member of the team |
 
 ## Known gaps
 
@@ -159,8 +160,8 @@ Stated here rather than left to be found:
   negotiation. One portrait did not justify it; a gallery would.
 - **No forms.** No contact form and no server - `dist/` is plain static files.
 - **`src/lib/events.ts` formats dates in `en-GB` whatever the locale.** It
-  serves the shelved events page and its tests pin that output, so it is the
-  one piece of date handling the locale work has not reached.
+  serves the events page and its tests pin that output, so it is the one
+  piece of date handling the locale work has not reached.
 - **The manual is English-only**, as above.
 
 ## Deployment
